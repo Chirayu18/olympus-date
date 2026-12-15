@@ -63,7 +63,7 @@ For local development, `npx supabase start` runs the whole backend in Docker (AP
 | VII           | _Sea of Monsters_ (2013), separate legitimate playback + new bingo  | Film runtime   |
 | VIII–Epilogue | Stars, certificate, keepsakes                                       | 10–15 minutes  |
 
-The elapsed movie timer coordinates a five-second shared countdown; it **does not control or synchronize a streaming player**. Start your legitimate copies together and use the video call to align them. Pause/resume the companion timer when you pause your film. Watch without interacting by selecting **Quiet movie mode**.
+Each movie chapter has a one-shot shared countdown: Chipku presses **Start the countdown**, both screens count down from five and say **Press play!** It **does not control a streaming player**, and there is no running clock to pause during the film; if one of you pauses, sort it out on the video call. Watch without interacting by selecting **Quiet movie mode**.
 
 Bingo cards have 16 distinct events, shuffled deterministically from the room, film, and character. Each completed row, column, or diagonal awards 20 points. Unmarking a square recalculates lines without duplicate awards. Trivia awards 10 points per correct answer; both answers seal before the explanation appears. The host opens the next question. A trivia duration of 0 means untimed; timed rounds start only when the host starts their timer. If time expires, any connected player without an answer submits a timeout. An offline player can submit after reconnecting; the timer is playful, not a hardened tournament clock.
 

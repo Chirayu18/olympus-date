@@ -12,14 +12,14 @@ Database tests use three identities: host, guest, and outsider. They verify priv
 2. Open Chickni's tab using the demo link; accept her invitation. Confirm she has no host gear, stage-advance button, or timer controls.
 3. Complete the claiming quiz in only one tab. Confirm there is no partner result until both submit. Complete the other; reveal and download the two parent cards.
 4. Customize both characters and assign each other blessings. Confirm both collectible cards appear only after both are sealed.
-5. Open the first movie chapter. Compare bingo cards; they must differ. Start the shared five-second countdown, pause, resume, and verify both timers agree. Mark an entire line: it awards 20 points. Unmark a square: the line and points disappear. Try quiet mode.
+5. Open the first movie chapter. Compare bingo cards; they must differ. Start the shared five-second countdown and verify both screens show **Press play!** together. Mark an entire line: it awards 20 points. Unmark a square: the line and points disappear. Try quiet mode.
 6. Play all 12 first-film trivia questions. Each first answer stays sealed until the partner answers; host alone advances. Correct answers award 10 points and the final result grants a mutually agreed favour. Enable a short trivia duration and verify timeout submission in another test room.
 7. Complete the scavenger hunt in both tabs, optionally upload photos, and claim Poseidon's fragment. Verify the JPEGs appear only after both seal their hunt.
 8. Solve the three riddles together. Hints should progress, wrong guesses should remain retryable, the door should open only once all three locks are solved, and Athena's fragment should then be available.
 9. Complete the humming challenge in both tabs, save song titles, and claim Apollo's fragment.
 10. Draw with the pencil, change ink and width, erase, undo, and refresh. Seal one drawing: the partner's drawing stays private. Seal the other: reveal both, save their PNGs, and claim Zeus's fragment.
 11. Fill romantic questions, including at least one skip. Seal only one letter and verify neither partner receives the other's answers. Seal both, read the two letters, and claim Aphrodite's fragment.
-12. Weave the five fragments. Confirm the Golden Fleece animation and intermission message. Open the second-film companion: new bingo cards, countdown, pause/resume, quiet mode. Try all four optional film-specific questions.
+12. Weave the five fragments. Confirm the Golden Fleece animation and intermission message. Open the second-film companion: new bingo cards, countdown, quiet mode. Try all four optional film-specific questions.
 13. Open the stars and click all eight constellations. Check custom messages entered before the date are shown. Advance to the certificate.
 14. Download certificate PNG and PDF and both identity cards. PNG must be at least 3300 px wide. Render the PDF to check it contains only the decree, with no app navigation. Names, parents, titles, completion date, fragments, and reward must match room state.
 15. Open the scrapbook, inspect photos, drawings, letters, scores and certificate, and download the JSON backup. Refresh both tabs: progress and keepsakes persist.

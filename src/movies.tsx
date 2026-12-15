@@ -15,6 +15,48 @@ import { useQuest } from './context';
 import { Mascot } from './Art';
 import { Button, PairStatus, Timer, useNow } from './ui';
 import { clockMs } from './engine';
+/** One shared "3… 2… 1… press play" countdown. No running clock to manage during the film. */
+function PlayCountdown({ name }: { name: string }) {
+  const { s, role, act, busy } = useQuest();
+  const now = useNow() + (s.clockOffset || 0);
+  const c = s.clocks[name];
+  const startAt = c?.running && c.started ? c.started : null;
+  const left = startAt ? Math.ceil((startAt - now) / 1000) : null;
+  const message =
+    left === null
+      ? null
+      : left > 0
+        ? `Play in ${left}…`
+        : now - startAt! < 15000
+          ? 'Press play! ▶'
+          : 'Enjoy the film ♡';
+  return (
+    <div className="timer-bar">
+      {message ? (
+        <div className="timer" role="status" aria-live="polite">
+          {message}
+        </div>
+      ) : (
+        <small>
+          {role === 'chirayu'
+            ? 'Get the film ready on both screens, then start the countdown.'
+            : 'Chipku will start a shared countdown. Press play when it says so.'}
+        </small>
+      )}
+      {role === 'chirayu' && (
+        <div className="button-row">
+          <Button
+            secondary
+            disabled={busy || (left !== null && left > 0)}
+            onClick={() => act({ type: 'clock', key: name, value: 'start' })}
+          >
+            {startAt ? 'Count down again' : 'Start the countdown'}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
 export function Scoreboard() {
   const { s } = useQuest();
   function score(r: Role) {
@@ -94,10 +136,10 @@ export function Movie({ movie }: { movie: 0 | 1 }) {
           </p>
           <p className="small muted">
             Watch on a legitimate service available in your region. This is a companion, with no
-            movie playback. The timer coordinates your start; use your video call to align the
-            actual film.
+            movie playback. The shared countdown tells you both when to press play; there is no
+            timer to pause during the film.
           </p>
-          <Timer name={'movie' + movie} />
+          <PlayCountdown name={'movie' + movie} />
         </div>
       </div>
       <div className="bingo-heading">

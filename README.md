@@ -19,16 +19,26 @@ Open the printed localhost URL, touch the invitation’s wax seal, accept the qu
 
 ## Enable private long-distance rooms
 
-1. Create a free [Supabase project](https://supabase.com/dashboard). Keep the database password and service role key out of this website.
-2. In the project SQL Editor, run [`supabase/migrations/001_quest.sql`](supabase/migrations/001_quest.sql) **once**. This creates the tables, RPC functions, access rules, and Realtime publication entry. The migration expects the standard Supabase `auth` schema and `authenticated` / `anon` roles.
-3. In **Authentication → Sign In / Providers → Anonymous Sign-Ins**, enable anonymous sign-ins. No email registration is needed by either player. This app does not use redirects. If your project requires CAPTCHA, either configure an appropriate challenge integration before use or disable that requirement for this private project; the current UI does not include a CAPTCHA challenge.
+1. Create a free [Supabase project](https://supabase.com/dashboard). Keep the database password and secret keys out of this website.
+2. Set up the database and auth settings with the Supabase CLI (installed as a dev dependency):
+
+   ```sh
+   npx supabase login                      # once, in your own terminal
+   npx supabase link --project-ref YOUR_PROJECT_REF
+   npx supabase db push --remote --dry-run  # preview
+   npx supabase db push --yes --remote      # tables, RPCs, access rules, Realtime
+   npx supabase config push --yes           # anonymous sign-ins, site URL (supabase/config.jsonc)
+   ```
+
+   The schema lives in `supabase/schemas/` (edit these) and `supabase/migrations/` (generated from them with `npx supabase db schema declarative sync -f <name> --apply`).
+3. Anonymous sign-ins are enabled by `supabase/config.jsonc`; you can check under **Authentication → Sign In / Providers**. No email registration is needed by either player. This app does not use redirects. If your project requires CAPTCHA, either configure an appropriate challenge integration before use or disable that requirement for this private project; the current UI does not include a CAPTCHA challenge.
 4. In **Project settings → API**, copy the project URL and the **publishable key** (or legacy `anon` key). These are public client credentials; privacy comes from the SQL access controls. Never use an `sb_secret_…` or service role key.
 5. On the website, accept the summons and enter those two public values under **Private multiplayer**. Click **Create our private room**.
 6. Save the host page URL as a bookmark. Use **Invite Chickni** to copy the guest link and send it to Chavi. It carries a random 256-bit room invitation and the public backend settings in the URL fragment, which is not sent to GitHub’s web server. Keep this link personal. The first guest to redeem it becomes Chickni.
 7. Chavi opens the invitation in her own browser, unseals the parchment, and accepts. For a two-device rehearsal, use a different browser or incognito profile: Supabase uses one anonymous identity per browser profile. A second tab in the host’s live browser cannot impersonate the guest.
 8. Test the connection and run a rehearsal. Reset from host settings afterward. Host settings → **Go live** lets you skip to any chapter while testing.
 
-Instead of entering the settings in the UI, copy `.env.example` to `.env.local` and populate `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. On GitHub Actions these can be repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The website works without these variables because it also supports configuration in the connection form. Environment changes require a rebuild.
+For local development, `npx supabase start` runs the whole backend in Docker (API on `http://127.0.0.1:55321`, Studio on `http://127.0.0.1:55323`); `.env.development.local` points `npm run dev` at it. Instead of entering the settings in the UI, copy `.env.example` to `.env.local` and populate `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. On GitHub Actions these can be repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The website works without these variables because it also supports configuration in the connection form. Environment changes require a rebuild.
 
 ### Session recovery and privacy
 
@@ -100,7 +110,7 @@ Browser rehearsal uses two tabs for demo mode. For live mode, use **two separate
 - `App.tsx`: room connection, invitation, journal, stage routing, and host settings.
 - `characters.tsx`, `movies.tsx`, `trials.tsx`, `finale.tsx`: activity components.
 - `ui.tsx`, `Art.tsx`, `styles.css`: reusable controls, timers, exports, Web Audio, original artwork, and responsive styling.
-- `supabase/migrations/001_quest.sql`: complete database, policies, and server-side action validation. Its initial content is seeded from the shipped defaults; if changing defaults in source, update the seed too. Host-edited questions are room-local.
+- `supabase/migrations/20261215000000_quest.sql`: complete database, policies, and server-side action validation. Its initial content is seeded from the shipped defaults; if changing defaults in source, update the seed too. Host-edited questions are room-local.
 
 No movie content is hosted. Film trivia refers specifically to the 2010 and 2013 films, not the books or television adaptation. First-film plot checks: [IMDb synopsis](https://www.imdb.com/title/tt0814255/plotsummary/), [film overview](https://en.wikipedia.org/wiki/Percy_Jackson_%26_the_Olympians%3A_The_Lightning_Thief). Original wording and illustrations; no copied film posters, soundtrack, or character likenesses. Percy Jackson and Camp Half-Blood are used as references in an unofficial personal fan project; this is not affiliated with the rights holders.
 

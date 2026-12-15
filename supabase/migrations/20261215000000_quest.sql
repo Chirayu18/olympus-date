@@ -1,4 +1,4 @@
--- Run once in the Supabase SQL editor. No service key is used by the website.
+-- Quest rooms: tables, private RPCs and the Realtime revision feed. Applied by `supabase db push`.
 -- All private data is behind RPCs; Realtime carries a revision number only.
 create table public.quest_rooms (
  id uuid primary key default gen_random_uuid(),

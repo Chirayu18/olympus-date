@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "redactSecrets": true,
+  "scope": "database",
+  "loadOrder": [
+    "public/schema.sql",
+    "public/adp_wipes.sql",
+    "_cluster/extensions/pgcrypto.sql",
+    "_cluster/extensions/uuid-ossp.sql",
+    "public/tables/quest_rooms.sql",
+    "public/tables/quest_updates.sql",
+    "public/functions/quest_act.sql",
+    "public/functions/quest_create.sql",
+    "public/functions/quest_initial.sql",
+    "public/functions/quest_join.sql",
+    "public/functions/quest_member.sql",
+    "public/functions/quest_state.sql",
+    "_cluster/publications.sql",
+    "public/default_privileges.sql"
+  ],
+  "profile": "supabase",
+  "defaultOwner": "postgres",
+  "files": [
+    "_cluster/extensions/pgcrypto.sql",
+    "_cluster/extensions/uuid-ossp.sql",
+    "_cluster/publications.sql",
+    "public/adp_wipes.sql",
+    "public/default_privileges.sql",
+    "public/functions/quest_act.sql",
+    "public/functions/quest_create.sql",
+    "public/functions/quest_initial.sql",
+    "public/functions/quest_join.sql",
+    "public/functions/quest_member.sql",
+    "public/functions/quest_state.sql",
+    "public/schema.sql",
+    "public/tables/quest_rooms.sql",
+    "public/tables/quest_updates.sql"
+  ]
+}

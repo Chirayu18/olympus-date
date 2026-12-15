@@ -31,6 +31,7 @@ Open the printed localhost URL, touch the invitation’s wax seal, accept the qu
    ```
 
    The schema lives in `supabase/schemas/` (edit these) and `supabase/migrations/` (generated from them with `npx supabase db schema declarative sync -f <name> --apply`).
+
 3. Anonymous sign-ins are enabled by `supabase/config.jsonc`; you can check under **Authentication → Sign In / Providers**. No email registration is needed by either player. This app does not use redirects. If your project requires CAPTCHA, either configure an appropriate challenge integration before use or disable that requirement for this private project; the current UI does not include a CAPTCHA challenge.
 4. In **Project settings → API**, copy the project URL and the **publishable key** (or legacy `anon` key). These are public client credentials; privacy comes from the SQL access controls. Never use an `sb_secret_…` or service role key.
 5. On the website, accept the summons and enter those two public values under **Private multiplayer**. Click **Create our private room**.
